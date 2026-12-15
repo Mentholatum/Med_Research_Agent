@@ -1,0 +1,172 @@
+[
+  {
+    "doc_id": "MedSeg-2025-JBHI",
+    "title": "Frequency-Spatial Collaborative Matching for Cross-Domain One-Shot Medical Image Segmentation",
+    "year": 2025,
+    "venue": "IEEE Journal of Biomedical and Health Informatics (J-BHI)",
+    "abstract": "Cross-center and cross-modality distribution shifts severely degrade medical image segmentation performance when only a single annotated support image is available. We propose Frequency-Spatial Collaborative Matching (FSCM), which decomposes features into low-frequency domain-style components and high-frequency structural boundaries, enabling robust one-shot adaptation across multi-center prostate MRI datasets.",
+    "sections": [
+      {
+        "heading": "Method",
+        "content": "FSCM introduces two collaborative branches: (1) a Frequency-Domain Style Alignment module that suppresses scanner-induced contrast shifts by attenuating low-frequency amplitude discrepancy; and (2) a Spatial Prototype Matching module that computes multi-scale foreground/background cosine prototypes. Unlike fine-tuning-based domain adaptation, FSCM requires zero target-domain gradient updates during inference."
+      },
+      {
+        "heading": "Experiments",
+        "content": "Evaluated on 6-center prostate T2-weighted MRI benchmarks under a strict 1-shot cross-domain protocol, FSCM achieved an average Dice Similarity Coefficient (DSC) of 84.7%, outperforming PANet (76.2%) and ADNet (79.4%) by +8.5% and +5.3% respectively, with an inference latency of 0.18s per 3D volume."
+      }
+    ]
+  },
+  {
+    "doc_id": "Renal-2024-BJR",
+    "title": "Automated Segmentation of Complicated Cystic Renal Masses Using 3D V-Net CNN on MRI",
+    "year": 2024,
+    "venue": "British Journal of Radiology (BJR)",
+    "abstract": "Manual delineation of complicated cystic renal masses (Bosniak IIF-IV) on multi-parametric MRI is time-consuming and subject to inter-observer variability. We developed an end-to-end 3D V-Net pipeline for automated lesion segmentation and quantitative volume estimation.",
+    "sections": [
+      {
+        "heading": "Pipeline",
+        "content": "The pipeline performs N4 bias-field correction, z-score intensity normalization, and anisotropic resampling to 1.0x1.0x3.0 mm before feeding 3D patches into a residual 3D V-Net trained with a combined Dice + Focal loss to handle severe foreground-background class imbalance."
+      },
+      {
+        "heading": "Clinical Validation",
+        "content": "On an external validation cohort of 142 patients, the 3D V-Net achieved a mean DSC of 86.3% and an intraclass correlation coefficient (ICC) of 0.94 for cyst volume quantification, reducing radiologist contouring time from 14.5 minutes to 1.2 minutes per case."
+      }
+    ]
+  },
+  {
+    "doc_id": "SemiSeg-2023-ICIP",
+    "title": "Semi-Supervised Contrastive Learning of Global and Local Representation for 3D Medical Image Segmentation",
+    "year": 2023,
+    "venue": "IEEE ICIP (Oral)",
+    "abstract": "Voxel-level annotation in 3D medical imaging is expensive. We propose a Global-Local Collaborative Semi-Supervised Contrastive Learning framework (GL-SSCL) that leverages unlabeled 3D volumes via dual-level consistency and contrastive feature alignment.",
+    "sections": [
+      {
+        "heading": "Architecture",
+        "content": "GL-SSCL pairs a student-teacher exponential moving average (EMA) backbone with two contrastive objectives: global volume-level contrastive loss to align anatomical context, and local patch-level contrastive loss guided by pseudo-label confidence maps (threshold tau=0.85) to sharpen boundary discrimination."
+      },
+      {
+        "heading": "Results",
+        "content": "Using only 10% labeled data on the LA atrial MRI benchmark, GL-SSCL reached 88.9% DSC, approaching the 100% fully supervised upper bound (91.2% DSC) and surpassing UA-MT by +3.8% DSC."
+      }
+    ]
+  },
+  {
+    "doc_id": "Prostate-2025-ISMRM",
+    "title": "Multimodal Prostate Virtual Biopsy: Integrating 3D Risk Maps with PI-RADS Scoring",
+    "year": 2025,
+    "venue": "ISMRM / ECR",
+    "abstract": "Targeted prostate biopsy requires accurate localization of clinically significant prostate cancer (csPCa) across T2W, DWI, and ADC sequences. We built a multimodal registration and 3D risk-map generation system for virtual biopsy guidance.",
+    "sections": [
+      {
+        "heading": "System Design",
+        "content": "Cross-sequence deformable registration aligns ADC and high-b-value DWI to T2W space. A dual-stream 3D fusion network outputs voxel-wise malignancy probability maps, which are overlaid onto reconstructed 3D prostate meshes for biopsy needle trajectory planning."
+      },
+      {
+        "heading": "Findings",
+        "content": "In retrospective reader studies, AI-assisted 3D risk maps improved csPCa detection sensitivity among junior radiologists from 74.0% to 87.5% while reducing false-positive biopsy cores by 22%."
+      }
+    ]
+  },
+  {
+    "doc_id": "Aerial-2024-TIP",
+    "title": "SRGT: Spatial-Resolution-Guided Teacher for Robust Semi-Supervised Aerial Object Detection",
+    "year": 2024,
+    "venue": "IEEE Transactions on Image Processing (TIP)",
+    "abstract": "Semi-supervised object detection in aerial imagery suffers from extreme scale variation and dense small objects. SRGT introduces spatial-resolution-aware pseudo-label filtering to stabilize teacher-student training.",
+    "sections": [
+      {
+        "heading": "Mechanism",
+        "content": "Instead of using a single global confidence threshold, SRGT dynamically scales pseudo-label thresholds according to object ground sample distance (GSD) and bounding-box area, preventing small-object recall collapse during early training."
+      },
+      {
+        "heading": "Performance",
+        "content": "On DOTA-v1.5 with 10% labeled images, SRGT improved mAP@0.5 by +4.1 points over Unbiased Teacher v2, particularly boosting small vehicle and ship categories."
+      }
+    ]
+  },
+  {
+    "doc_id": "CTDenoise-2026-BSPC",
+    "title": "HWDP-FDM: Hierarchical Wavelet-Guided Dual-Path Fusion Diffusion Model for Low-Dose CT Denoising",
+    "year": 2026,
+    "venue": "Biomedical Signal Processing and Control (BSPC)",
+    "abstract": "Low-dose CT reduces patient radiation exposure at the cost of severe streak artifacts and quantum noise. HWDP-FDM combines Haar wavelet decomposition with conditional diffusion models to preserve fine trabecular and vascular textures.",
+    "sections": [
+      {
+        "heading": "Method",
+        "content": "Input noisy CT slices are decomposed into low-frequency structural bands and high-frequency detail bands via 2D Haar wavelets. Dual-path cross-attention fuses low-frequency anatomy with high-frequency edge priors during iterative reverse diffusion."
+      },
+      {
+        "heading": "Results",
+        "content": "On the Mayo Low-Dose CT dataset, HWDP-FDM achieved 33.42 dB PSNR and 0.918 SSIM, outperforming RED-CNN and DDPM baselines while cutting sampling steps from 1000 to 25 via DDIM acceleration."
+      }
+    ]
+  },
+  {
+    "doc_id": "AgenticRAG-2024-Anthropic",
+    "title": "Building Effective Agents: Workflows, Routing, and Evaluator-Optimizer Loops",
+    "year": 2024,
+    "venue": "Anthropic Engineering Guide",
+    "abstract": "Production LLM systems succeed by choosing the simplest composable pattern—such as prompt chaining, routing, parallelization, or evaluator-optimizer loops—rather than over-engineering autonomous multi-agent swarms.",
+    "sections": [
+      {
+        "heading": "Workflows vs Agents",
+        "content": "Workflows orchestrate LLMs and tools through predefined code paths, offering predictability and lower latency. Autonomous agents let LLMs dynamically direct their own tool usage and control flow, suitable for open-ended tasks where the number of steps cannot be hardcoded."
+      },
+      {
+        "heading": "Tool Design & Guardrails",
+        "content": "Investing in Agent-Computer Interface (ACI) clarity—explicit parameter schemas, usage examples, and defensive edge-case checks—often yields larger accuracy gains than prompt tweaking. Always enforce maximum iteration bounds and sandboxing."
+      }
+    ]
+  },
+  {
+    "doc_id": "HybridRAG-2024-RRF",
+    "title": "Improving Retrieval-Augmented Generation with Hybrid BM25, Dense Embeddings, and Reciprocal Rank Fusion",
+    "year": 2024,
+    "venue": "Information Retrieval & RAG Benchmark",
+    "abstract": "Pure dense vector search frequently misses exact medical acronyms, gene symbols, and model identifiers, whereas pure lexical BM25 struggles with paraphrases. Hybrid retrieval with Reciprocal Rank Fusion (RRF) bridges both failure modes.",
+    "sections": [
+      {
+        "heading": "Hybrid Fusion Formula",
+        "content": "RRF combines ranked lists from sparse BM25 and dense cosine similarity using score(d) = sum(1 / (k + rank_i(d))) with k=60, requiring no score calibration between heterogeneous retrievers. Adding a reranker on top-20 candidates further improves precision@5."
+      },
+      {
+        "heading": "Failure Analysis",
+        "content": "Common RAG failures fall into three stages: missed retrieval (chunk too small or terminology mismatch), poor ranking (relevant chunk buried outside top-k), and unfaithful generation (hallucinated claims not grounded in retrieved context)."
+      }
+    ]
+  },
+  {
+    "doc_id": "SelfRAG-2024-ICLR",
+    "title": "Self-RAG and Corrective RAG: Adaptive Query Rewriting and Evidence Grading",
+    "year": 2024,
+    "venue": "ICLR / Corrective RAG",
+    "abstract": "Static single-pass RAG blindly feeds irrelevant retrieved passages into the generator, amplifying hallucinations. Corrective and Self-Reflective RAG introduce explicit relevance grading and query rewriting loops.",
+    "sections": [
+      {
+        "heading": "Corrective Loop",
+        "content": "After initial retrieval, a lightweight evaluator grades whether retrieved passages contain sufficient evidence to answer the query. If graded insufficient or ambiguous, a query rewriter reformulates keywords (e.g., expanding acronyms or splitting multi-hop questions) and triggers a second retrieval pass."
+      },
+      {
+        "heading": "Trade-offs",
+        "content": "Adaptive re-retrieval improves multi-hop recall by 12-18% on complex queries, at the cost of +1.2s to +2.5s extra latency and higher token consumption. Bounding max iterations (e.g., max_iters=2) prevents unbounded cost."
+      }
+    ]
+  },
+  {
+    "doc_id": "AgentEval-2025-Bench",
+    "title": "Evaluating Tool-Using and RAG Agents: Trajectory Metrics and LLM-as-Judge Calibration",
+    "year": 2025,
+    "venue": "AI Agent Evaluation Survey",
+    "abstract": "Evaluating only final answer string match hides intermediate reasoning errors, ungrounded citations, and excessive tool calls. Comprehensive Agent evaluation combines retrieval recall, citation faithfulness, trajectory efficiency, and calibrated LLM-as-Judge.",
+    "sections": [
+      {
+        "heading": "Core Metrics",
+        "content": "Key production metrics include: (1) Retrieval Hit Rate@k (whether ground-truth documents appear in top-k); (2) Citation Grounding Rate (percentage of cited claims directly supported by the quoted passage); (3) End-to-End Task Success; and (4) P95 Latency and Token Cost per query."
+      },
+      {
+        "heading": "LLM-as-Judge Biases",
+        "content": "LLM judges exhibit position bias and verbosity bias (preferring longer answers regardless of factuality). Mitigations include binary/rubric-anchored scoring, requiring evidence extraction before scoring, and periodic human spot-check calibration."
+      }
+    ]
+  }
+]

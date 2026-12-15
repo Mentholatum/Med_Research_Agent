@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科研/医学文献 Agentic RAG 助手</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 880px; margin: 32px auto; padding: 0 16px; color: #1f2937; background: #f9fafb; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    .sub { color: #6b7280; font-size: 14px; margin-bottom: 20px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type="text"] { flex: 1; min-width: 260px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 500; }
+    button:disabled { background: #93c5fd; cursor: not-allowed; }
+    .trace-item { font-size: 13px; color: #374151; padding: 4px 0; border-bottom: 1px dashed #f3f4f6; }
+    .answer { white-space: pre-wrap; line-height: 1.65; font-size: 15px; }
+    .cite { background: #f3f4f6; border-left: 3px solid #2563eb; padding: 8px 12px; margin-top: 8px; border-radius: 4px; font-size: 13px; }
+    .meta { font-size: 12px; color: #6b7280; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>科研 / 医学文献检索与证据综合助手</h1>
+  <div class="sub">支持 Naive RAG / Hybrid RAG / LangGraph Agentic RAG 模式切换与引用溯源</div>
+
+  <div class="card">
+    <div class="row">
+      <input id="query" type="text" value="FSCM 在跨中心前列腺 MRI 单样本分割上的 Dice 指标是多少？相比 PANet 提升了多少？" />
+      <select id="mode">
+        <option value="agentic" selected>Agentic RAG (LangGraph)</option>
+        <option value="hybrid">Hybrid RAG (BM25+向量+RRF)</option>
+        <option value="naive">Naive RAG (仅向量)</option>
+      </select>
+      <button id="sendBtn" onclick="runQuery()">检索并回答</button>
+    </div>
+  </div>
+
+  <div id="traceCard" class="card" style="display:none;">
+    <strong>执行轨迹（SSE 实时推送）</strong>
+    <div id="traceList" style="margin-top:8px;"></div>
+  </div>
+
+  <div id="resultCard" class="card" style="display:none;">
+    <strong>综合回答</strong>
+    <div id="answerBox" class="answer" style="margin-top:8px;"></div>
+    <div id="citationsBox" style="margin-top:14px;"></div>
+    <div id="metaBox" class="meta"></div>
+  </div>
+
+  <script>
+    async function runQuery() {
+      const query = document.getElementById("query").value.trim();
+      const mode = document.getElementById("mode").value;
+      const btn = document.getElementById("sendBtn");
+      if (!query) return;
+
+      btn.disabled = true;
+      document.getElementById("traceCard").style.display = "block";
+      document.getElementById("resultCard").style.display = "none";
+      document.getElementById("traceList").innerHTML = "正在连接服务...";
+
+      const resp = await fetch("/api/chat/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, mode })
+      });
+
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      document.getElementById("traceList").innerHTML = "";
+
+      let buffer = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const parts = buffer.split("\n\n");
+        buffer = parts.pop();
+        for (const part of parts) {
+          if (!part.startsWith("data: ")) continue;
+          const payload = JSON.parse(part.slice(6));
+          if (payload.type === "node_update") {
+            const t = payload.trace[0] || {};
+            const div = document.createElement("div");
+            div.className = "trace-item";
+            div.textContent = `[节点 ${payload.node}] 耗时 ${t.latency_sec ?? "-"}s | ${t.detail ?? ""}`;
+            document.getElementById("traceList").appendChild(div);
+          } else if (payload.type === "final") {
+            renderFinal(payload.result);
+          } else if (payload.type === "error") {
+            alert("运行出错：" + payload.message);
+          }
+        }
+      }
+      btn.disabled = false;
+    }
+
+    function renderFinal(res) {
+      document.getElementById("resultCard").style.display = "block";
+      document.getElementById("answerBox").textContent = res.answer;
+
+      const cites = document.getElementById("citationsBox");
+      cites.innerHTML = res.citations.length ? "<strong>原文引用溯源</strong>" : "";
+      for (const c of res.citations) {
+        const div = document.createElement("div");
+        div.className = "cite";
+        div.innerHTML = `<b>[${c.chunk_id}]</b> ${c.quote}`;
+        cites.appendChild(div);
+      }
+
+      document.getElementById("metaBox").textContent =
+        `模式=${res.mode} | 检索轮次=${res.iterations} | Prompt Tokens=${res.prompt_tokens} | Completion Tokens=${res.completion_tokens} | 总耗时=${res.latency_sec}s`;
+    }
+  </script>
+</body>
+</html>
