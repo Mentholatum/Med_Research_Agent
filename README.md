@@ -21,7 +21,7 @@ flowchart TD
     Q[用户科研提问] --> RW[query_rewrite: 学术关键词改写]
     RW --> RT[retrieve: BM25 + 向量 RRF 混合检索]
     RT --> GR[grade_evidence: 证据充分性评分]
-    GR -->|证据不足 \& iter < max_iters| RW
+    GR -->|证据不足 且 iter < max_iters| RW
     GR -->|证据充分 或 达到上限| SY[synthesize: Pydantic 结构化引用生成]
     SY --> VF[chunk_id 真实性校验过滤幻觉引用]
     VF --> OUT[FastAPI SSE 流式输出 + JSONL 轨迹日志]
