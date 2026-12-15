@@ -60,7 +60,7 @@ project2_med_research_agent/
 ### 1. 安装依赖
 
 ```bash
-git clone https://github.com/<your-username>/project2_med_research_agent.git
+git clone https://github.com/Mentholatum/Med_Research_Agent.git
 cd project2_med_research_agent
 
 python3 -m venv .venv
